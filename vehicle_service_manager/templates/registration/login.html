@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sign in | Workshop Manager{% endblock %}
+{% block auth_content %}
+<div class="auth-page"><div class="auth-card"><div class="brand auth-brand"><span class="brand-mark">W</span><span>Workshop<span class="brand-light">Manager</span></span></div><p class="eyebrow">SERVICE CENTER OPERATIONS</p><h1>Welcome back</h1><p class="muted">Sign in to manage customers, vehicles and service jobs.</p>
+{% if form.errors %}<div class="message error">Your username or password was incorrect. Please try again.</div>{% endif %}
+<form method="post" class="form-stack">{% csrf_token %}<label for="id_username">Username</label>{{ form.username }}<label for="id_password">Password</label>{{ form.password }}<button class="btn btn-primary btn-full" type="submit">Sign in</button></form><p class="auth-note">Create your first account using <code>python manage.py createsuperuser</code>.</p></div></div>
+{% endblock %}
